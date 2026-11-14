@@ -10,6 +10,10 @@ use crate::state::AppState;
 
 const INDEX_TEMPLATE: &str = include_str!("../../static/index.html");
 const PRINT_TEMPLATE: &str = include_str!("../../static/post_print.html");
+
+pub async fn robots() -> &'static str {
+    "User-agent: *\nDisallow: /\n"
+}
 const ASSET_VERSION: &str = env!("DOGN_ASSET_VERSION");
 
 #[derive(Debug, FromRow)]

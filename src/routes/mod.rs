@@ -89,6 +89,7 @@ pub fn api_router(post_update_body_limit: usize) -> Router<AppState> {
 
 pub fn page_router() -> Router<AppState> {
     Router::new()
+        .route("/robots.txt", get(pages::robots))
         .route("/", get(pages::index))
         .route("/board/{board_id}", get(pages::index))
         .route("/post/{post_id}", get(pages::index))
