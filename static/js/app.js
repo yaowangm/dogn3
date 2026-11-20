@@ -23,6 +23,19 @@ function localizedText(text) {
 
 let globalLoadingRequests = 0;
 
+function syncPageMask() {
+  const mask = document.querySelector("[data-page-mask]");
+  if (!mask) {
+    return;
+  }
+  const loading = globalLoadingRequests > 0;
+  const menuOpen = document.querySelector(
+    '[data-board-menu-button][aria-expanded="true"], [data-user-menu-button][aria-expanded="true"]',
+  );
+  mask.classList.toggle("page-mask--loading", loading);
+  mask.hidden = !loading && !menuOpen;
+}
+
 function showGlobalLoading(message = "Loading data...") {
   globalLoadingRequests += 1;
   const indicator = document.querySelector("[data-global-loading]");
@@ -33,6 +46,7 @@ function showGlobalLoading(message = "Loading data...") {
   if (indicator) {
     indicator.hidden = false;
   }
+  syncPageMask();
 }
 
 function hideGlobalLoading() {
@@ -44,6 +58,7 @@ function hideGlobalLoading() {
   if (indicator) {
     indicator.hidden = true;
   }
+  syncPageMask();
 }
 
 function resetGlobalLoading() {
@@ -52,6 +67,7 @@ function resetGlobalLoading() {
   if (indicator) {
     indicator.hidden = true;
   }
+  syncPageMask();
 }
 
 window.addEventListener("pageshow", (event) => {
@@ -1950,13 +1966,7 @@ class DognAppShell extends HTMLElement {
     const boardMenu = this.querySelector("[data-board-menu]");
     const userButton = this.querySelector("[data-user-menu-button]");
     const userMenu = this.querySelector("[data-user-menu]");
-    const pageMask = this.querySelector("[data-page-mask]");
     const isMenuOpen = (button) => button?.getAttribute("aria-expanded") === "true";
-    const syncPageMask = () => {
-      if (pageMask) {
-        pageMask.hidden = !isMenuOpen(boardButton) && !isMenuOpen(userButton);
-      }
-    };
     const setBoardMenuOpen = (open) => {
       if (boardButton && boardMenu) {
         boardButton.setAttribute("aria-expanded", String(open));

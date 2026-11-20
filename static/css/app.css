@@ -81,11 +81,11 @@ select {
 
 .global-loading {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
+  inset: 0;
   z-index: 30;
-  height: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   pointer-events: none;
 }
 
@@ -95,7 +95,10 @@ select {
 
 .global-loading__bar {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
   overflow: hidden;
   background: color-mix(in srgb, var(--accent) 24%, transparent);
 }
@@ -111,9 +114,7 @@ select {
 }
 
 .global-loading__label {
-  position: absolute;
-  top: 9px;
-  right: 18px;
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -173,6 +174,11 @@ select {
   z-index: 8;
   background: rgb(0 0 0 / 18%);
   backdrop-filter: blur(1px);
+}
+
+.page-mask--loading {
+  top: 0;
+  z-index: 20;
 }
 
 .topbar {
