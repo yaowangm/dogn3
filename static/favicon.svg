@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
   <rect width="100" height="100" rx="18" fill="#0e8f70" />
-  <g transform="translate(43.33 50) scale(0.8) translate(-50 -50) rotate(90 50 50)" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M25 66.67L50 16.67" fill="none" stroke="#111111" stroke-width="16" />
-    <path d="M25 66.67L50 16.67" fill="none" stroke="#ffffff" stroke-width="10" />
-    <path d="M50 16.67L75 66.67" fill="none" stroke="#111111" stroke-width="16" />
-    <path d="M50 16.67L75 66.67" fill="none" stroke="#ffffff" stroke-width="10" />
-    <path d="M75 55L25 55" fill="none" stroke="#111111" stroke-width="16" />
-    <path d="M75 55L25 55" fill="none" stroke="#ffffff" stroke-width="10" />
+  <g transform="translate(-8.33, 0) rotate(90, 50, 50)">
+    <path d="M25 66.67 L50 16.67" fill="none" stroke="#111111" stroke-width="16" stroke-linecap="round" />
+    <path d="M25 66.67 L50 16.67" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" />
+    <path d="M50 16.67 L75 66.67" fill="none" stroke="#111111" stroke-width="16" stroke-linecap="round" />
+    <path d="M50 16.67 L75 66.67" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" />
+    <path d="M75 55 L25 55" fill="none" stroke="#111111" stroke-width="16" stroke-linecap="round" />
+    <path d="M75 55 L25 55" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" />
   </g>
 </svg>
