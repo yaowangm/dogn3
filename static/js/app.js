@@ -1833,6 +1833,7 @@ class DognAppShell extends HTMLElement {
 
   currentPostSearchFilters() {
     const params = new URLSearchParams(window.location.search);
+    const postType = params.get("post_type");
     return {
       subject: params.get("subject") || "",
       content: params.get("content") || "",
@@ -1841,7 +1842,7 @@ class DognAppShell extends HTMLElement {
       created_to: params.get("created_to") || "",
       replied_from: params.get("replied_from") || "",
       replied_to: params.get("replied_to") || "",
-      post_type: params.get("post_type") || "",
+      post_type: ["0", "1", "2", "3"].includes(postType) ? postType : null,
       has_image: params.get("has_image") === "true",
       order: params.get("order") === "id_asc" ? "id_asc" : "id_desc",
     };
@@ -1966,6 +1967,7 @@ class DognAppShell extends HTMLElement {
     const boardMenu = this.querySelector("[data-board-menu]");
     const userButton = this.querySelector("[data-user-menu-button]");
     const userMenu = this.querySelector("[data-user-menu]");
+    const pageMask = this.querySelector("[data-page-mask]");
     const isMenuOpen = (button) => button?.getAttribute("aria-expanded") === "true";
     const setBoardMenuOpen = (open) => {
       if (boardButton && boardMenu) {
@@ -3151,6 +3153,10 @@ class DognAppShell extends HTMLElement {
 
   renderSearchPage(data) {
     const filters = data.filters || {};
+    const selectedPostType =
+      filters.post_type == null || filters.post_type === ""
+        ? null
+        : Number(filters.post_type);
     const order = data.order || "id_desc";
     const results = data.search_performed
       ? `
@@ -3220,11 +3226,11 @@ class DognAppShell extends HTMLElement {
             <label class="login-field">
               <span>Type</span>
               <select name="post_type">
-                <option value="" ${filters.post_type == null ? "selected" : ""}>Any type</option>
-                <option value="0" ${Number(filters.post_type) === 0 ? "selected" : ""}>Normal</option>
-                <option value="1" ${Number(filters.post_type) === 1 ? "selected" : ""}>Original</option>
-                <option value="2" ${Number(filters.post_type) === 2 ? "selected" : ""}>Forward</option>
-                <option value="3" ${Number(filters.post_type) === 3 ? "selected" : ""}>Announcement</option>
+                <option value="" ${selectedPostType == null ? "selected" : ""}>Any type</option>
+                <option value="0" ${selectedPostType === 0 ? "selected" : ""}>Normal</option>
+                <option value="1" ${selectedPostType === 1 ? "selected" : ""}>Original</option>
+                <option value="2" ${selectedPostType === 2 ? "selected" : ""}>Forward</option>
+                <option value="3" ${selectedPostType === 3 ? "selected" : ""}>Announcement</option>
               </select>
             </label>
             <label class="login-field">
