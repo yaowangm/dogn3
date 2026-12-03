@@ -1419,10 +1419,38 @@ select {
   stroke-linejoin: round;
 }
 
+.search-form__check-indicator {
+  width: 20px;
+  height: 20px;
+  margin-inline-start: auto;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--border-strong);
+  border-radius: 4px;
+}
+
+.search-form__check-indicator svg {
+  width: 14px;
+  height: 14px;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  visibility: hidden;
+}
+
 .search-form__check input:checked + span {
   border-color: var(--accent);
   background: var(--accent);
   color: #fff;
+}
+
+.search-form__check input:checked + span .search-form__check-indicator {
+  border-color: #fff;
+  background: #fff;
+}
+
+.search-form__check input:checked + span .search-form__check-indicator svg {
+  visibility: visible;
 }
 
 .search-form__check input:focus-visible + span {

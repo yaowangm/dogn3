@@ -3242,7 +3242,7 @@ class DognAppShell extends HTMLElement {
             </label>
             <label class="search-form__check">
               <input type="checkbox" name="has_image" value="true" ${filters.has_image ? "checked" : ""}>
-              <span>${attachmentIcons.image}<span>Has image attachment</span></span>
+              <span>${attachmentIcons.image}<span>Has image attachment</span><span class="search-form__check-indicator" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="m4 10.5 4 4L16 6.5" /></svg></span></span>
             </label>
           </div>
           <div class="search-form__actions">
